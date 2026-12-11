@@ -1,0 +1,46 @@
+{
+  "value": 0.7877641824249166,
+  "trial_id": "13",
+  "hyperparameters": {
+    "head_learning_rate": 0.0026253649139847085,
+    "finetune_learning_rate": 6.31126532577922e-05,
+    "unfreeze_blocks": 5,
+    "extra_dense_layers": 0,
+    "head_units": 512,
+    "dropout": 0.30000000000000004,
+    "l2": 3.625215478987774e-05,
+    "optimizer": "adam",
+    "batch_size": 16
+  },
+  "info": {
+    "architecture": "EfficientNetB0",
+    "params_total": 4050852,
+    "trainable_params_phase1": 1281,
+    "val_f1_macro_phase1": 0.6550756365088761,
+    "n_blocks_available": 16,
+    "finetune_stage1": {
+      "blocks": 3,
+      "epochs": 4,
+      "unfrozen_blocks": 3,
+      "unfrozen_layers_with_weights": 16,
+      "frozen_bn_in_unfrozen_blocks": 10,
+      "trainable_params": 2288785
+    },
+    "finetune_stage2": {
+      "blocks": 5,
+      "epochs": 4,
+      "unfrozen_blocks": 5,
+      "unfrozen_layers_with_weights": 26,
+      "frozen_bn_in_unfrozen_blocks": 16,
+      "trainable_params": 3131165
+    },
+    "val_f1_macro_phase2": 0.7877641824249166,
+    "finetune_gain_f1_macro": 0.1326885459160405,
+    "train_time_s": 699.0,
+    "best_val_f1_macro": 0.7877641824249166,
+    "best_val_roc_auc": 0.8615057777777778,
+    "best_epoch": 12,
+    "selected_phase": "fase2_finetune_2",
+    "epochs_run": 12
+  }
+}

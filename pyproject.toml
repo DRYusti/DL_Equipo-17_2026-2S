@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genimage"
+version = "1.0.0"
+description = "Detección de imágenes generadas por IA y generalización entre generadores (GenImage)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "pillow", "pyyaml", "imagehash"]
+
+[project.optional-dependencies]
+tf = ["tensorflow>=2.16", "keras>=3.3", "keras-tuner>=1.4.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

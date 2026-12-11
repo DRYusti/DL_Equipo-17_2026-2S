@@ -1,0 +1,33 @@
+# Pipelines de preprocesamiento comparables (adenda §1).
+# Todos usan EXACTAMENTE las mismas imágenes originales y particiones (manifiesto común).
+# Los parámetros se guardan junto a cada modelo exportado (preprocessing.json).
+
+P0:
+  description: "Pipeline original: letterbox con padding negro (ImageOps.pad) a 224x224."
+  geometry: pad                    # mantiene relación de aspecto y rellena con negro
+  pad_color: [0, 0, 0]
+  resample: bicubic
+  recompress: null
+
+P1:
+  description: "Recorte cuadrado central sin padding y redimensionamiento homogéneo a 224x224."
+  geometry: center_square_crop
+  resample: bicubic
+  recompress: null
+
+P2:
+  description: >-
+    Recorte cuadrado central + control de resolución (todas las imágenes pasan por la
+    misma resolución intermedia) + recompresión JPEG homogénea en AMBAS clases para
+    mitigar diferencias de formato/compresión (PNG vs JPEG).
+  geometry: center_square_crop
+  resample: bicubic
+  resolution_control:
+    intermediate_size: 256         # todas las imágenes se remuestrean a 256x256 (Lanczos, antialias)
+    resample: lanczos
+  recompress:
+    format: JPEG
+    quality_min: 85                # calidad determinista por imagen en [85, 95]
+    quality_max: 95
+    subsampling: "4:2:0"
+    seed: 2718                     # la calidad depende de (seed, image_id): reproducible y cacheable

@@ -1,0 +1,46 @@
+{
+  "value": 0.9519930870045287,
+  "trial_id": "18",
+  "hyperparameters": {
+    "head_learning_rate": 0.00023847623235036735,
+    "finetune_learning_rate": 3.756667146054804e-05,
+    "unfreeze_blocks": 5,
+    "extra_dense_layers": 1,
+    "head_units": 128,
+    "dropout": 0.5,
+    "l2": 2.14722810536387e-05,
+    "optimizer": "adam",
+    "batch_size": 32
+  },
+  "info": {
+    "architecture": "ResNet50",
+    "params_total": 23850113,
+    "trainable_params_phase1": 262401,
+    "val_f1_macro_phase1": 0.7304347207196948,
+    "n_blocks_available": 16,
+    "finetune_stage1": {
+      "blocks": 3,
+      "epochs": 4,
+      "unfrozen_blocks": 3,
+      "unfrozen_layers_with_weights": 10,
+      "frozen_bn_in_unfrozen_blocks": 10,
+      "trainable_params": 15215873
+    },
+    "finetune_stage2": {
+      "blocks": 5,
+      "epochs": 4,
+      "unfrozen_blocks": 5,
+      "unfrozen_layers_with_weights": 16,
+      "frozen_bn_in_unfrozen_blocks": 16,
+      "trainable_params": 17447169
+    },
+    "val_f1_macro_phase2": 0.9519930870045287,
+    "finetune_gain_f1_macro": 0.22155836628483383,
+    "train_time_s": 848.8,
+    "best_val_f1_macro": 0.9519930870045287,
+    "best_val_roc_auc": 0.9882453333333333,
+    "best_epoch": 10,
+    "selected_phase": "fase2_finetune_2",
+    "epochs_run": 12
+  }
+}

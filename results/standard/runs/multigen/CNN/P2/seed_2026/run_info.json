@@ -1,0 +1,112 @@
+{
+  "experiment": "multigen",
+  "architecture": "CNN",
+  "pipeline": "P2",
+  "seed": 2026,
+  "hyperparameters": {
+    "n_blocks": 4,
+    "base_filters": 16,
+    "filter_growth": 1.5,
+    "kernel_size": 5,
+    "activation": "relu",
+    "pooling": "max",
+    "dense_units": 128,
+    "dropout": 0.1,
+    "l2": 3.295565902947034e-05,
+    "learning_rate": 0.00025835030757500146,
+    "optimizer": "adamw",
+    "batch_size": 32
+  },
+  "tuning_source": "tuning/CNN/P1",
+  "manifest_version": "mb869cfd0b2",
+  "preprocessing": {
+    "pipeline": "P2",
+    "fingerprint": "496ad12fa3",
+    "image_size": [
+      224,
+      224
+    ],
+    "params": {
+      "geometry": "center_square_crop",
+      "resample": "bicubic",
+      "resolution_control": {
+        "intermediate_size": 256,
+        "resample": "lanczos"
+      },
+      "recompress": {
+        "format": "JPEG",
+        "quality_min": 85,
+        "quality_max": 95,
+        "subsampling": "4:2:0",
+        "seed": 2718
+      }
+    },
+    "output": "uint8 RGB [0,255] antes del preprocesamiento de la arquitectura",
+    "architecture_preprocessing": "x / 255 -> [0, 1]",
+    "manifest_version": "mb869cfd0b2",
+    "label_map": {
+      "nature": 0,
+      "ai": 1
+    },
+    "threshold": 0.5825646785087883,
+    "threshold_strategy": "f1_macro",
+    "threshold_source": "internal_val"
+  },
+  "threshold": 0.5825646785087883,
+  "threshold_strategy": "f1_macro",
+  "internal_val_metrics": {
+    "f1_macro": 0.6241974981209875,
+    "roc_auc": 0.6763911111111112,
+    "balanced_accuracy": 0.6246666666666667,
+    "precision": 0.6341463414634146,
+    "recall": 0.5893333333333334,
+    "specificity": 0.66,
+    "npv": 0.6164383561643836,
+    "f1_pos": 0.6109191430545957,
+    "accuracy": 0.6246666666666667,
+    "pr_auc": 0.6766550728541034,
+    "pred_pos_rate": 0.4646666666666667,
+    "n": 1500,
+    "n_pos": 750,
+    "n_neg": 750,
+    "tp": 442,
+    "tn": 495,
+    "fp": 255,
+    "fn": 308,
+    "degenerate": false
+  },
+  "load_failures": 0,
+  "is_scientific": true,
+  "mode": "standard",
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "PIL": "13.0.0",
+    "tensorflow": "2.18.1",
+    "keras": "3.15.1",
+    "keras_tuner": "1.4.8",
+    "imagehash": "4.3.2"
+  },
+  "transfer_weights": null,
+  "eval_sets": [
+    "ADM",
+    "BigGAN",
+    "GLIDE",
+    "Midjourney",
+    "SD_v1_4",
+    "SD_v1_5",
+    "VQDM",
+    "Wukong"
+  ],
+  "params_total": 208845,
+  "trainable_params": 208357,
+  "train_time_s": 637.9,
+  "best_val_f1_macro": 0.6241974981209875,
+  "best_val_roc_auc": 0.6763911111111112,
+  "best_epoch": 2,
+  "selected_phase": "unica",
+  "epochs_run": 7,
+  "model_size_mb": 2.64
+}

@@ -1,0 +1,31 @@
+# Espacio de búsqueda — EfficientNet-B0 (Integrante 4).
+# Bloques (MBConv) contados desde el final: [top], block7a, block6d, block6c, block6b,
+# block6a, block5c, ... El grupo "top" (top_conv/top_bn) se descongela con el primer bloque.
+# Las BatchNormalization permanecen SIEMPRE congeladas.
+
+architecture: EfficientNetB0
+pretrained: true
+search_space:
+  head_learning_rate:      {type: float, min: 1.0e-4, max: 3.0e-3, sampling: log}
+  finetune_learning_rate:  {type: float, min: 1.0e-6, max: 1.0e-4, sampling: log}
+  unfreeze_blocks:         {type: int, min: 0, max: 8, step: 1}   # 0 = sin fine-tuning
+  extra_dense_layers:      {type: int, min: 0, max: 2, step: 1}
+  head_units:              {type: choice, values: [128, 256, 512]}
+  dropout:                 {type: float, min: 0.1, max: 0.5, step: 0.1}
+  l2:                      {type: float, min: 1.0e-6, max: 1.0e-3, sampling: log}
+  optimizer:               {type: choice, values: [adam, adamw, sgd]}
+  batch_size:              {type: choice, values: [16, 32]}
+
+finetune:
+  progressive_steps: 2
+
+initial_hyperparameters:
+  head_learning_rate: 1.0e-3
+  finetune_learning_rate: 1.0e-5
+  unfreeze_blocks: 4
+  extra_dense_layers: 0
+  head_units: 256
+  dropout: 0.3
+  l2: 1.0e-6
+  optimizer: adam
+  batch_size: 32

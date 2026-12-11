@@ -1,0 +1,118 @@
+# =====================================================================
+# Configuración común del proyecto GenImage (compartida por los 5 integrantes)
+# Edita SOLO los valores marcados como editables. El resto forma parte del
+# protocolo experimental congelado: cambiarlo invalida la comparabilidad.
+# =====================================================================
+
+project:
+  name: genimage_generalizacion
+  # Modo de ejecución: dev (dataset de desarrollo pequeño), fast (validación del
+  # pipeline), standard (ejecución del informe) o extended (más presupuesto).
+  mode: fast                       # editable: dev | fast | standard | extended
+
+paths:                             # editables (rutas de Colab por defecto)
+  archive_root: /content/drive/MyDrive/DEEP_LEARNING_EQUIPO_17_Proyecto/genimage          # zip divididos originales (.zip + .zNN)
+  extract_root: /content/GenImage_extracted              # disco local de Colab (muestra extraída)
+  dev_extract_root: /content/GenImage_dev                # dataset de desarrollo (subconjunto de GenImage)
+  data_root: null                  # null => extract_root (o dev_extract_root en modo dev)
+  output_root: /content/drive/MyDrive/DEEP_LEARNING_EQUIPO_17_Proyecto/GenImage_proyecto   # artefactos compartidos del equipo
+  cache_root: /content/tf_cache    # caché local (no Drive), versionada por manifiesto
+  extract_from_archives: true      # false si ya tienes GENERADOR/train|val/ai|nature descomprimido
+  # Imágenes del manifiesto YA extraídas y subidas a Drive (más rápido que leer los zip divididos).
+  # Antes de recurrir a los zip, la restauración busca aquí, en este orden, los archivos que falten:
+  #   1) un .tar con las rutas relativas del manifiesto (recomendado: un solo archivo, lectura secuencial)
+  #   2) una carpeta GENERADOR/split/clase con las mismas rutas relativas
+  # Si no existen, se ignoran y se usa la extracción desde los zip (comportamiento anterior).
+  prepared_images_tar: /content/drive/MyDrive/DEEP_LEARNING_EQUIPO_17_Proyecto/GenImage_extracted_standard.tar
+  prepared_images_dir: /content/drive/MyDrive/DEEP_LEARNING_EQUIPO_17_Proyecto/GenImage_extracted
+
+dataset:
+  # Nombre lógico -> carpeta real en Drive (ajusta mayúsculas si difieren)
+  generator_dirs:
+    ADM: ADM
+    BigGAN: BigGAN
+    GLIDE: glide
+    Midjourney: Midjourney
+    SD_v1_4: stable_diffusion_v_1_4
+    SD_v1_5: stable_diffusion_v_1_5
+    VQDM: VQDM
+    Wukong: wukong
+  split_dirs: {train: train, val: val}
+  class_dirs: {nature: nature, ai: ai}
+  class_to_label: {nature: 0, ai: 1}         # FIJO: nature=0 (real), ai=1 (IA)
+  train_generator: ADM
+  external_generators: [BigGAN, GLIDE, Midjourney, SD_v1_4, SD_v1_5, VQDM, Wukong]
+  valid_extensions: [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
+  min_image_side: 32
+  validation_fraction: 0.15        # train interno / validación interna (estratificado)
+
+# Semillas SEPARADAS (adenda §2): el muestreo y la partición son fijos para todo el
+# equipo; solo las semillas de entrenamiento varían entre réplicas.
+seeds:
+  sampling: 20240517               # selección de imágenes desde los zip / carpetas
+  split: 31415                     # partición train / internal_val
+  training: [42, 123, 2026]        # réplicas independientes por condición
+  tuning: 7                        # semilla de la búsqueda de hiperparámetros
+  bootstrap: 999                   # remuestreo bootstrap de la evaluación
+  augmentation_offset: 1000        # semilla de augmentation = training_seed + offset
+
+sampling:                          # presupuestos por modo (imágenes por clase)
+  dev:      {train_per_class: 24,   adm_test_per_class: 8,    external_test_per_class: 6}
+  fast:     {train_per_class: 300,  adm_test_per_class: 100,  external_test_per_class: 100}
+  standard: {train_per_class: 5000, adm_test_per_class: 1000, external_test_per_class: 1000}
+  extended: {train_per_class: 5000, adm_test_per_class: 1000, external_test_per_class: 1000}
+  audit_oversample_factor: 1.5     # se extrae/audita más de lo necesario para reponer inválidas
+
+multigenerator:
+  enabled: true
+  train_generators: [ADM, BigGAN, SD_v1_4]
+  # Mismo presupuesto TOTAL por clase que ADM-only, repartido entre generadores.
+  same_total_budget: true
+  # Los conjuntos de prueba son los MISMOS que en ADM-only (compartidos).
+
+audit:
+  num_workers: 8
+  phash_max_distance: 4
+  phash_max_bucket: 3000
+
+image:
+  size: [224, 224]
+
+training:
+  batch_size: 32
+  epochs: {dev: 1, fast: 2, standard: 30, extended: 40}
+  epochs_head: {dev: 1, fast: 1, standard: 8, extended: 10}
+  epochs_finetune: {dev: 1, fast: 1, standard: 12, extended: 16}
+  early_stopping_patience: {dev: 1, fast: 1, standard: 5, extended: 6}
+  reduce_lr_patience: 2
+  reduce_lr_factor: 0.3
+  min_lr: 1.0e-7
+  monitor: val_f1_macro            # F1 macro en validación interna (adenda §3.1)
+  mixed_precision: auto            # auto | true | false
+  op_determinism: true
+  transfer_weights: imagenet       # "imagenet" obligatorio para el informe (ver docs)
+  cache_mode: {dev: memory, fast: memory, standard: disk, extended: disk}
+
+augmentation:                      # moderada, en [0, 255], solo entrenamiento
+  rotation: 0.02
+  zoom: 0.10
+  translation: 0.05
+  brightness: 0.10
+  contrast: 0.10
+
+evaluation:
+  threshold_strategy: f1_macro     # f1_macro | youden  (SIEMPRE con internal_val)
+  bootstrap_iterations: {dev: 100, fast: 200, standard: 2000, extended: 5000}
+  ci_level: 0.95
+  degenerate_majority_fraction: 0.95   # >95 % de predicciones en una clase => degenerado
+  gradcam_examples_per_type: 3
+  gradcam_layers: {CNN: null, ResNet50: conv5_block3_out, EfficientNetB0: top_activation}
+
+experiment:
+  architectures: [CNN, ResNet50, EfficientNetB0]
+  pipelines: [P0, P1, P2]
+  # Ablación controlada (obligatoria): mismos hiperparámetros por arquitectura
+  # en P0/P1/P2, buscados en el pipeline de referencia.
+  tuning_reference_pipeline: P1
+  # Optimización individual (opcional): búsqueda independiente por arquitectura y pipeline.
+  per_pipeline_tuning: false

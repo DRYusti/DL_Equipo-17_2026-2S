@@ -1,0 +1,25 @@
+# Configuración común de la optimización de hiperparámetros (adenda §3).
+# Presupuestos COMPARABLES entre arquitecturas: mismo número de configuraciones
+# y mismas épocas máximas por configuración dentro de cada nivel.
+
+method: bayesian                   # bayesian | hyperband | random
+objective: val_f1_macro            # F1 macro en validación interna (dirección: max)
+secondary_metric: val_roc_auc      # indicador complementario (se registra, no se optimiza)
+# Umbral usado para calcular val_f1_macro durante la búsqueda:
+#   "best" = umbral que maximiza F1 macro en internal_val (coherente con el protocolo final)
+#   "0.5"  = umbral fijo
+objective_threshold: best
+
+budgets:
+  fast:     {max_trials: 4,  epochs_per_trial: 2,  epochs_head: 1, epochs_finetune: 1,  hyperband_max_epochs: 3,  hyperband_factor: 3}
+  standard: {max_trials: 20, epochs_per_trial: 12, epochs_head: 4, epochs_finetune: 8,  hyperband_max_epochs: 15, hyperband_factor: 3}
+  extended: {max_trials: 45, epochs_per_trial: 20, epochs_head: 6, epochs_finetune: 12, hyperband_max_epochs: 27, hyperband_factor: 3}
+  dev:      {max_trials: 3,  epochs_per_trial: 1,  epochs_head: 1, epochs_finetune: 1,  hyperband_max_epochs: 2,  hyperband_factor: 2}
+
+early_stopping_patience: 3
+reduce_lr_patience: 2
+reduce_lr_factor: 0.3
+max_consecutive_failed_trials: 5
+# Subconjunto opcional del entrenamiento para acelerar la búsqueda (1.0 = todo).
+# Se usa la MISMA fracción para todas las arquitecturas.
+train_fraction: {dev: 1.0, fast: 1.0, standard: 0.5, extended: 1.0}

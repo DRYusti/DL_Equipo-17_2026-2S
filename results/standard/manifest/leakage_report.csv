@@ -1,0 +1,9 @@
+filepath,generator,original_split,class_name,motivo,coincide_con
+ADM/val/nature/ILSVRC2012_val_00030686.JPEG,ADM,val,nature,fuga_sha256_con_train,ADM/train/nature/n07579787_1487.JPEG
+stable_diffusion_v_1_4/val/nature/ILSVRC2012_val_00014821.JPEG,SD_v1_4,val,nature,fuga_sha256_con_train,ADM/train/nature/n03085013_23549.JPEG
+BigGAN/val/nature/ILSVRC2012_val_00013793.JPEG,BigGAN,val,nature,casi_duplicado_phash_con_train,
+BigGAN/val/ai/078_biggan_00020.png,BigGAN,val,ai,casi_duplicado_phash_con_train,
+BigGAN/val/ai/078_biggan_00127.png,BigGAN,val,ai,casi_duplicado_phash_con_train,
+glide/val/ai/GLIDE_1000_200_00_003_glide_00035.png,GLIDE,val,ai,casi_duplicado_phash_con_train,
+wukong/val/nature/ILSVRC2012_val_00012484.JPEG,Wukong,val,nature,casi_duplicado_phash_con_train,
+wukong/val/ai/677_wukong_image88.png,Wukong,val,ai,casi_duplicado_phash_con_train,

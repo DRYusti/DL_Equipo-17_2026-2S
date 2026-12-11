@@ -1,0 +1,4 @@
+# Colab ya incluye TensorFlow/Keras, NumPy, pandas, scikit-learn, SciPy, matplotlib, Pillow y PyYAML.
+# Solo se instalan las dependencias que faltan:
+keras-tuner>=1.4.7
+imagehash>=4.3

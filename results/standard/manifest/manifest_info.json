@@ -1,0 +1,381 @@
+{
+  "manifest_version": "mb869cfd0b2",
+  "mode": "standard",
+  "is_dev_dataset": false,
+  "is_scientific": true,
+  "data_root": "/content/GenImage_extracted",
+  "seeds": {
+    "sampling": 20240517,
+    "split": 31415,
+    "training": [
+      42,
+      123,
+      2026
+    ],
+    "tuning": 7,
+    "bootstrap": 999,
+    "augmentation_offset": 1000
+  },
+  "budget_per_class": {
+    "train_per_class": 5000,
+    "adm_test_per_class": 1000,
+    "external_test_per_class": 1000
+  },
+  "multigen_quota_per_class": {
+    "ADM": 1667,
+    "BigGAN": 1667,
+    "SD_v1_4": 1666
+  },
+  "missing_eval_generators": [],
+  "missing_multigen_generators": [],
+  "eval_generators": [
+    "ADM",
+    "BigGAN",
+    "GLIDE",
+    "Midjourney",
+    "SD_v1_4",
+    "SD_v1_5",
+    "VQDM",
+    "Wukong"
+  ],
+  "counts": [
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "BigGAN",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "BigGAN",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "GLIDE",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "GLIDE",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "Midjourney",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "Midjourney",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "SD_v1_4",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "SD_v1_4",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "SD_v1_5",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "SD_v1_5",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "VQDM",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "VQDM",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "Wukong",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "external_test",
+      "generator": "Wukong",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "in_domain_test",
+      "generator": "ADM",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "in_domain_test",
+      "generator": "ADM",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "adm_only",
+      "split": "internal_val",
+      "generator": "ADM",
+      "class_name": "ai",
+      "n": 750
+    },
+    {
+      "experiment": "adm_only",
+      "split": "internal_val",
+      "generator": "ADM",
+      "class_name": "nature",
+      "n": 750
+    },
+    {
+      "experiment": "adm_only",
+      "split": "train",
+      "generator": "ADM",
+      "class_name": "ai",
+      "n": 4250
+    },
+    {
+      "experiment": "adm_only",
+      "split": "train",
+      "generator": "ADM",
+      "class_name": "nature",
+      "n": 4250
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "BigGAN",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "BigGAN",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "GLIDE",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "GLIDE",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "Midjourney",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "Midjourney",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "SD_v1_4",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "SD_v1_4",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "SD_v1_5",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "SD_v1_5",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "VQDM",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "VQDM",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "Wukong",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "external_test",
+      "generator": "Wukong",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "in_domain_test",
+      "generator": "ADM",
+      "class_name": "ai",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "in_domain_test",
+      "generator": "ADM",
+      "class_name": "nature",
+      "n": 1000
+    },
+    {
+      "experiment": "multigen",
+      "split": "internal_val",
+      "generator": "ADM",
+      "class_name": "ai",
+      "n": 250
+    },
+    {
+      "experiment": "multigen",
+      "split": "internal_val",
+      "generator": "ADM",
+      "class_name": "nature",
+      "n": 250
+    },
+    {
+      "experiment": "multigen",
+      "split": "internal_val",
+      "generator": "BigGAN",
+      "class_name": "ai",
+      "n": 250
+    },
+    {
+      "experiment": "multigen",
+      "split": "internal_val",
+      "generator": "BigGAN",
+      "class_name": "nature",
+      "n": 250
+    },
+    {
+      "experiment": "multigen",
+      "split": "internal_val",
+      "generator": "SD_v1_4",
+      "class_name": "ai",
+      "n": 250
+    },
+    {
+      "experiment": "multigen",
+      "split": "internal_val",
+      "generator": "SD_v1_4",
+      "class_name": "nature",
+      "n": 250
+    },
+    {
+      "experiment": "multigen",
+      "split": "train",
+      "generator": "ADM",
+      "class_name": "ai",
+      "n": 1417
+    },
+    {
+      "experiment": "multigen",
+      "split": "train",
+      "generator": "ADM",
+      "class_name": "nature",
+      "n": 1417
+    },
+    {
+      "experiment": "multigen",
+      "split": "train",
+      "generator": "BigGAN",
+      "class_name": "ai",
+      "n": 1417
+    },
+    {
+      "experiment": "multigen",
+      "split": "train",
+      "generator": "BigGAN",
+      "class_name": "nature",
+      "n": 1417
+    },
+    {
+      "experiment": "multigen",
+      "split": "train",
+      "generator": "SD_v1_4",
+      "class_name": "ai",
+      "n": 1416
+    },
+    {
+      "experiment": "multigen",
+      "split": "train",
+      "generator": "SD_v1_4",
+      "class_name": "nature",
+      "n": 1416
+    }
+  ],
+  "config_fingerprint": "cc8208764976",
+  "build_time_s": 339.8
+}

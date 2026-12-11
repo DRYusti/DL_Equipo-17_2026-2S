@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+tf_cache/
+7zip_bin/
+outputs/
+*.keras
+.ipynb_checkpoints/
+
+# Datos y artefactos pesados: viven en Google Drive (ver README)
+*.h5
+*.weights.h5
+*.tar
+*.zip
+*.z[0-9][0-9]
+GenImage_extracted*/
+genimage_local/
+tf_cache/
+predictions_*.csv
+threshold_curve_*.csv
+kt/trial_*/
+checkpoint*
+
+# Entorno
+.venv/
+venv/
+.env
+.DS_Store
+.vscode/

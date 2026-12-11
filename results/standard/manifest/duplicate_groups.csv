@@ -1,0 +1,12 @@
+group_id,hash_type,hash,n_members,particiones,clases,n_labels,tipo,members
+sha_1dfc279333f0,sha256,1dfc279333f0b2b9ae94ddfde4d43709d9d7bc9846e628fd00677cee72e56ec8,3,SD_v1_5/val,ai,1,intra_particion,stable_diffusion_v_1_5/val/ai/293_sdv5_00195.png|stable_diffusion_v_1_5/val/ai/459_sdv5_00100.png|stable_diffusion_v_1_5/val/ai/680_sdv5_00100.png
+sha_44a4cd1a4e19,sha256,44a4cd1a4e19790a8efb7e4226cf1888f259ad5c6055f9815f05a07b607238ce,2,"BigGAN/val,GLIDE/val",nature,1,entre_particiones,BigGAN/val/nature/ILSVRC2012_val_00046541.JPEG|glide/val/nature/ILSVRC2012_val_00012006.JPEG
+sha_84614202be5f,sha256,84614202be5f6815e6b3a288b6f7d6b2f1887280845e90259cd8550d47f67718,2,"ADM/train,SD_v1_4/train",nature,1,entre_particiones,ADM/train/nature/n02396427_159.JPEG|stable_diffusion_v_1_4/train/nature/n02397096_90.JPEG
+sha_abfe3e93ae38,sha256,abfe3e93ae38e81a8539ba39b4a0d999d5f958227fbe59f2e655dc1f9638b9d2,2,SD_v1_5/val,nature,1,intra_particion,stable_diffusion_v_1_5/val/nature/ILSVRC2012_val_00022099.JPEG|stable_diffusion_v_1_5/val/nature/ILSVRC2012_val_00033200.JPEG
+sha_c30ce128d9ef,sha256,c30ce128d9ef201a5c5936c16a6ae18b967d6e159b6e9b7949dc18a4560a6f42,2,"ADM/train,ADM/val",nature,1,entre_particiones,ADM/train/nature/n07579787_1487.JPEG|ADM/val/nature/ILSVRC2012_val_00030686.JPEG
+sha_c88a11d2dbf8,sha256,c88a11d2dbf848a875c4901e01d745d0d8e00ff6cc85a6eb57e67d7feed7e159,2,ADM/train,nature,1,intra_particion,ADM/train/nature/n01797886_4088.JPEG|ADM/train/nature/n01807496_3466.JPEG
+sha_cc0cc340e62e,sha256,cc0cc340e62ebcee22c235a5dc844105bc6917aa67d0400f65afaf8264811d8d,2,ADM/train,nature,1,intra_particion,ADM/train/nature/n03983396_1804.JPEG|ADM/train/nature/n04525305_3047.JPEG
+sha_d72dd5c6b081,sha256,d72dd5c6b081d911485102c74db68d62adce4e78001e3796f97786e04222bfe4,2,"ADM/train,SD_v1_4/val",nature,1,entre_particiones,ADM/train/nature/n03085013_23549.JPEG|stable_diffusion_v_1_4/val/nature/ILSVRC2012_val_00014821.JPEG
+ph_b38ccc3333cccc33,phash,,2,,,1,intra_particion,ADM/train/ai/305_adm_185.PNG|BigGAN/train/ai/746_biggan_00166.png
+ph_b3e4cc193366ccd8,phash,,2,,,1,intra_particion,ADM/train/ai/262_adm_60.PNG|stable_diffusion_v_1_4/train/ai/772_sdv4_00018.png
+ph_cc8c3333ccccdd31,phash,,2,,,1,intra_particion,BigGAN/train/ai/107_biggan_00128.png|stable_diffusion_v_1_4/train/ai/722_sdv4_00141.png

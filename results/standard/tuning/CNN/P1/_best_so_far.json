@@ -1,0 +1,29 @@
+{
+  "value": 0.9833332666664,
+  "trial_id": "16",
+  "hyperparameters": {
+    "n_blocks": 4,
+    "base_filters": 16,
+    "filter_growth": 1.5,
+    "kernel_size": 5,
+    "activation": "relu",
+    "pooling": "max",
+    "dense_units": 128,
+    "dropout": 0.1,
+    "l2": 3.295565902947034e-05,
+    "learning_rate": 0.00025835030757500146,
+    "optimizer": "adamw",
+    "batch_size": 32
+  },
+  "info": {
+    "architecture": "CNN",
+    "params_total": 208845,
+    "trainable_params": 208357,
+    "train_time_s": 533.6,
+    "best_val_f1_macro": 0.9833332666664,
+    "best_val_roc_auc": 0.9959395555555556,
+    "best_epoch": 8,
+    "selected_phase": "unica",
+    "epochs_run": 11
+  }
+}

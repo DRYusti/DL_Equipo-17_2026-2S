@@ -1,0 +1,102 @@
+{
+  "experiment": "adm_only",
+  "architecture": "CNN",
+  "pipeline": "P1",
+  "seed": 42,
+  "hyperparameters": {
+    "n_blocks": 4,
+    "base_filters": 16,
+    "filter_growth": 1.5,
+    "kernel_size": 5,
+    "activation": "relu",
+    "pooling": "max",
+    "dense_units": 128,
+    "dropout": 0.1,
+    "l2": 3.295565902947034e-05,
+    "learning_rate": 0.00025835030757500146,
+    "optimizer": "adamw",
+    "batch_size": 32
+  },
+  "tuning_source": "tuning/CNN/P1",
+  "manifest_version": "mb869cfd0b2",
+  "preprocessing": {
+    "pipeline": "P1",
+    "fingerprint": "f5c7ee4306",
+    "image_size": [
+      224,
+      224
+    ],
+    "params": {
+      "geometry": "center_square_crop",
+      "resample": "bicubic",
+      "recompress": null
+    },
+    "output": "uint8 RGB [0,255] antes del preprocesamiento de la arquitectura",
+    "architecture_preprocessing": "x / 255 -> [0, 1]",
+    "manifest_version": "mb869cfd0b2",
+    "label_map": {
+      "nature": 0,
+      "ai": 1
+    },
+    "threshold": 0.5260375681100413,
+    "threshold_strategy": "f1_macro",
+    "threshold_source": "internal_val"
+  },
+  "threshold": 0.5260375681100413,
+  "threshold_strategy": "f1_macro",
+  "internal_val_metrics": {
+    "f1_macro": 0.9833316664999834,
+    "roc_auc": 0.9918062222222223,
+    "balanced_accuracy": 0.9833333333333334,
+    "precision": 0.9931972789115646,
+    "recall": 0.9733333333333334,
+    "specificity": 0.9933333333333333,
+    "npv": 0.9738562091503268,
+    "f1_pos": 0.9831649831649831,
+    "accuracy": 0.9833333333333333,
+    "pr_auc": 0.9931463320090669,
+    "pred_pos_rate": 0.49,
+    "n": 1500,
+    "n_pos": 750,
+    "n_neg": 750,
+    "tp": 730,
+    "tn": 745,
+    "fp": 5,
+    "fn": 20,
+    "degenerate": false
+  },
+  "load_failures": 0,
+  "is_scientific": true,
+  "mode": "standard",
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "PIL": "13.0.0",
+    "tensorflow": "2.18.1",
+    "keras": "3.15.1",
+    "keras_tuner": "1.4.8",
+    "imagehash": "4.3.2"
+  },
+  "transfer_weights": null,
+  "eval_sets": [
+    "ADM",
+    "BigGAN",
+    "GLIDE",
+    "Midjourney",
+    "SD_v1_4",
+    "SD_v1_5",
+    "VQDM",
+    "Wukong"
+  ],
+  "params_total": 208845,
+  "trainable_params": 208357,
+  "train_time_s": 1487.2,
+  "best_val_f1_macro": 0.9833316664999834,
+  "best_val_roc_auc": 0.9918062222222223,
+  "best_epoch": 12,
+  "selected_phase": "unica",
+  "epochs_run": 17,
+  "model_size_mb": 2.64
+}

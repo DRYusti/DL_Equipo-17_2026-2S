@@ -1,0 +1,129 @@
+{
+  "experiment": "multigen",
+  "architecture": "ResNet50",
+  "pipeline": "P2",
+  "seed": 42,
+  "hyperparameters": {
+    "head_learning_rate": 0.00023847623235036735,
+    "finetune_learning_rate": 3.756667146054804e-05,
+    "unfreeze_blocks": 5,
+    "extra_dense_layers": 1,
+    "head_units": 128,
+    "dropout": 0.5,
+    "l2": 2.14722810536387e-05,
+    "optimizer": "adam",
+    "batch_size": 32
+  },
+  "tuning_source": "tuning/ResNet50/P1",
+  "manifest_version": "mb869cfd0b2",
+  "preprocessing": {
+    "pipeline": "P2",
+    "fingerprint": "496ad12fa3",
+    "image_size": [
+      224,
+      224
+    ],
+    "params": {
+      "geometry": "center_square_crop",
+      "resample": "bicubic",
+      "resolution_control": {
+        "intermediate_size": 256,
+        "resample": "lanczos"
+      },
+      "recompress": {
+        "format": "JPEG",
+        "quality_min": 85,
+        "quality_max": 95,
+        "subsampling": "4:2:0",
+        "seed": 2718
+      }
+    },
+    "output": "uint8 RGB [0,255] antes del preprocesamiento de la arquitectura",
+    "architecture_preprocessing": "keras.applications.resnet50.preprocess_input (caffe: RGB->BGR, resta media ImageNet; entrada [0,255])",
+    "manifest_version": "mb869cfd0b2",
+    "label_map": {
+      "nature": 0,
+      "ai": 1
+    },
+    "threshold": 0.050130129675380886,
+    "threshold_strategy": "f1_macro",
+    "threshold_source": "internal_val"
+  },
+  "threshold": 0.050130129675380886,
+  "threshold_strategy": "f1_macro",
+  "internal_val_metrics": {
+    "f1_macro": 0.8126226121608147,
+    "roc_auc": 0.8920728888888889,
+    "balanced_accuracy": 0.8126666666666666,
+    "precision": 0.8225584594222833,
+    "recall": 0.7973333333333333,
+    "specificity": 0.828,
+    "npv": 0.8033635187580854,
+    "f1_pos": 0.8097494922139472,
+    "accuracy": 0.8126666666666666,
+    "pr_auc": 0.8909058215824704,
+    "pred_pos_rate": 0.4846666666666667,
+    "n": 1500,
+    "n_pos": 750,
+    "n_neg": 750,
+    "tp": 598,
+    "tn": 621,
+    "fp": 129,
+    "fn": 152,
+    "degenerate": false
+  },
+  "load_failures": 0,
+  "is_scientific": true,
+  "mode": "standard",
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "PIL": "13.0.0",
+    "tensorflow": "2.18.1",
+    "keras": "3.15.1",
+    "keras_tuner": "1.4.8",
+    "imagehash": "4.3.2"
+  },
+  "transfer_weights": "imagenet",
+  "eval_sets": [
+    "ADM",
+    "BigGAN",
+    "GLIDE",
+    "Midjourney",
+    "SD_v1_4",
+    "SD_v1_5",
+    "VQDM",
+    "Wukong"
+  ],
+  "params_total": 23850113,
+  "trainable_params_phase1": 262401,
+  "val_f1_macro_phase1": 0.7279608263589956,
+  "n_blocks_available": 16,
+  "finetune_stage1": {
+    "blocks": 3,
+    "epochs": 6,
+    "unfrozen_blocks": 3,
+    "unfrozen_layers_with_weights": 10,
+    "frozen_bn_in_unfrozen_blocks": 10,
+    "trainable_params": 15215873
+  },
+  "finetune_stage2": {
+    "blocks": 5,
+    "epochs": 6,
+    "unfrozen_blocks": 5,
+    "unfrozen_layers_with_weights": 16,
+    "frozen_bn_in_unfrozen_blocks": 16,
+    "trainable_params": 17447169
+  },
+  "val_f1_macro_phase2": 0.8126226121608147,
+  "finetune_gain_f1_macro": 0.08466178580181905,
+  "train_time_s": 2158.9,
+  "best_val_f1_macro": 0.8126226121608147,
+  "best_val_roc_auc": 0.8920728888888889,
+  "best_epoch": 20,
+  "selected_phase": "fase2_finetune_2",
+  "epochs_run": 20,
+  "model_size_mb": 235.67
+}

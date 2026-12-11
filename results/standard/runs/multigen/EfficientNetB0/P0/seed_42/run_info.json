@@ -1,0 +1,125 @@
+{
+  "experiment": "multigen",
+  "architecture": "EfficientNetB0",
+  "pipeline": "P0",
+  "seed": 42,
+  "hyperparameters": {
+    "head_learning_rate": 0.0026253649139847085,
+    "finetune_learning_rate": 6.31126532577922e-05,
+    "unfreeze_blocks": 5,
+    "extra_dense_layers": 0,
+    "head_units": 512,
+    "dropout": 0.30000000000000004,
+    "l2": 3.625215478987774e-05,
+    "optimizer": "adam",
+    "batch_size": 16
+  },
+  "tuning_source": "tuning/EfficientNetB0/P1",
+  "manifest_version": "mb869cfd0b2",
+  "preprocessing": {
+    "pipeline": "P0",
+    "fingerprint": "5533f97c60",
+    "image_size": [
+      224,
+      224
+    ],
+    "params": {
+      "geometry": "pad",
+      "pad_color": [
+        0,
+        0,
+        0
+      ],
+      "resample": "bicubic",
+      "recompress": null
+    },
+    "output": "uint8 RGB [0,255] antes del preprocesamiento de la arquitectura",
+    "architecture_preprocessing": "identidad (EfficientNetB0 de Keras incluye Rescaling+Normalization; entrada [0,255])",
+    "manifest_version": "mb869cfd0b2",
+    "label_map": {
+      "nature": 0,
+      "ai": 1
+    },
+    "threshold": 0.06947775412118062,
+    "threshold_strategy": "f1_macro",
+    "threshold_source": "internal_val"
+  },
+  "threshold": 0.06947775412118062,
+  "threshold_strategy": "f1_macro",
+  "internal_val_metrics": {
+    "f1_macro": 0.9773300688632496,
+    "roc_auc": 0.9941937777777777,
+    "balanced_accuracy": 0.9773333333333334,
+    "precision": 0.9661458333333334,
+    "recall": 0.9893333333333333,
+    "specificity": 0.9653333333333334,
+    "npv": 0.9890710382513661,
+    "f1_pos": 0.9776021080368906,
+    "accuracy": 0.9773333333333334,
+    "pr_auc": 0.9929856092522705,
+    "pred_pos_rate": 0.512,
+    "n": 1500,
+    "n_pos": 750,
+    "n_neg": 750,
+    "tp": 742,
+    "tn": 724,
+    "fp": 26,
+    "fn": 8,
+    "degenerate": false
+  },
+  "load_failures": 0,
+  "is_scientific": true,
+  "mode": "standard",
+  "versions": {
+    "python": "3.10.12",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "PIL": "12.3.0",
+    "tensorflow": "2.18.1",
+    "keras": "3.12.4",
+    "keras_tuner": "1.4.8",
+    "imagehash": "4.3.2"
+  },
+  "transfer_weights": "imagenet",
+  "eval_sets": [
+    "ADM",
+    "BigGAN",
+    "GLIDE",
+    "Midjourney",
+    "SD_v1_4",
+    "SD_v1_5",
+    "VQDM",
+    "Wukong"
+  ],
+  "params_total": 4050852,
+  "trainable_params_phase1": 1281,
+  "val_f1_macro_phase1": 0.908,
+  "n_blocks_available": 16,
+  "finetune_stage1": {
+    "blocks": 3,
+    "epochs": 6,
+    "unfrozen_blocks": 3,
+    "unfrozen_layers_with_weights": 16,
+    "frozen_bn_in_unfrozen_blocks": 10,
+    "trainable_params": 2288785
+  },
+  "finetune_stage2": {
+    "blocks": 5,
+    "epochs": 6,
+    "unfrozen_blocks": 5,
+    "unfrozen_layers_with_weights": 26,
+    "frozen_bn_in_unfrozen_blocks": 16,
+    "trainable_params": 3131165
+  },
+  "val_f1_macro_phase2": 0.9773300688632496,
+  "finetune_gain_f1_macro": 0.06933006886324955,
+  "train_time_s": 1075.2,
+  "diverged_phases": [],
+  "best_val_f1_macro": 0.9773300688632496,
+  "best_val_roc_auc": 0.9941955555555556,
+  "best_epoch": 20,
+  "selected_phase": "fase2_finetune_2",
+  "epochs_run": 20,
+  "model_size_mb": 42.12
+}

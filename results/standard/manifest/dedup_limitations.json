@@ -1,0 +1,18 @@
+{
+  "phash_enabled": true,
+  "phash": {
+    "max_distance": 4,
+    "max_bucket": 3000,
+    "skipped_buckets": 0,
+    "skipped_bucket_sizes": [],
+    "comparisons": 1150379
+  },
+  "n_imagenes_auditadas": 49004,
+  "limitaciones": [
+    "Solo se buscan duplicados entre las imágenes AUDITADAS (muestra extraída), no en todo GenImage.",
+    "pHash detecta casi-duplicados con distancia de Hamming <= 4 sobre 64 bits; no detecta recortes fuertes, rotaciones, espejos ni cambios de composición.",
+    "Se omitieron 0 cubos con más de 3000 elementos (imágenes casi uniformes) para evitar O(n²): pueden quedar casi-duplicados sin detectar en ellos.",
+    "La búsqueda perceptual entre pruebas y entrenamiento compara contra TODO el pool limpio de entrenamiento (no solo lo seleccionado): criterio conservador.",
+    "Imágenes 'nature' repetidas entre generadores en pruebas NO se excluyen (evaluaciones independientes); solo se registran."
+  ]
+}

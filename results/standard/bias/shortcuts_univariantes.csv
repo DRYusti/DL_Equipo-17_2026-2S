@@ -1,0 +1,118 @@
+conjunto,atributo,auc_separabilidad,riesgo
+train,width,0.9349411764705882,muy alto
+train,height,0.9183529411764706,muy alto
+train,log_pixels,0.9309411764705882,muy alto
+train,aspect_ratio,0.7327058823529412,moderado
+train,is_square,0.9816470588235294,muy alto
+train,pad_fraction_p0,0.984,muy alto
+train,bytes_per_pixel,0.9833005951557094,muy alto
+train,log_file_size,0.5586288996539792,bajo
+train,jpeg_quality_est,0.9999999999999999,muy alto
+train,is_jpeg_quality_missing,1.0,muy alto
+train,pil_format,1.0,muy alto
+train,mode,1.0,muy alto
+train,chroma_subsampling,1.0,muy alto
+test:ADM,width,0.975,muy alto
+test:ADM,height,0.97,muy alto
+test:ADM,log_pixels,0.975,muy alto
+test:ADM,aspect_ratio,0.696,moderado
+test:ADM,is_square,0.9794999999999999,muy alto
+test:ADM,pad_fraction_p0,0.982,muy alto
+test:ADM,bytes_per_pixel,0.9815360000000001,muy alto
+test:ADM,log_file_size,0.5435304999999999,bajo
+test:ADM,jpeg_quality_est,1.0,muy alto
+test:ADM,is_jpeg_quality_missing,1.0,muy alto
+test:ADM,pil_format,1.0,muy alto
+test:ADM,mode,1.0,muy alto
+test:ADM,chroma_subsampling,1.0,muy alto
+test:BigGAN,width,0.997,muy alto
+test:BigGAN,height,0.994,muy alto
+test:BigGAN,log_pixels,0.995,muy alto
+test:BigGAN,aspect_ratio,0.7055,moderado
+test:BigGAN,is_square,0.9784999999999999,muy alto
+test:BigGAN,pad_fraction_p0,0.9835,muy alto
+test:BigGAN,bytes_per_pixel,0.989395,muy alto
+test:BigGAN,log_file_size,0.9500675,muy alto
+test:BigGAN,jpeg_quality_est,1.0,muy alto
+test:BigGAN,is_jpeg_quality_missing,1.0,muy alto
+test:BigGAN,pil_format,1.0,muy alto
+test:BigGAN,mode,0.5135000000000001,bajo
+test:BigGAN,chroma_subsampling,1.0,muy alto
+test:GLIDE,width,0.981,muy alto
+test:GLIDE,height,0.983,muy alto
+test:GLIDE,log_pixels,0.987,muy alto
+test:GLIDE,aspect_ratio,0.7244999999999999,moderado
+test:GLIDE,is_square,0.978,muy alto
+test:GLIDE,pad_fraction_p0,0.9815,muy alto
+test:GLIDE,bytes_per_pixel,0.924167,muy alto
+test:GLIDE,log_file_size,0.807161,alto
+test:GLIDE,jpeg_quality_est,1.0,muy alto
+test:GLIDE,is_jpeg_quality_missing,1.0,muy alto
+test:GLIDE,pil_format,1.0,muy alto
+test:GLIDE,mode,0.5105,bajo
+test:GLIDE,chroma_subsampling,1.0,muy alto
+test:Midjourney,width,0.9834999999999999,muy alto
+test:Midjourney,height,0.9910000000000001,muy alto
+test:Midjourney,log_pixels,0.988,muy alto
+test:Midjourney,aspect_ratio,0.721,moderado
+test:Midjourney,is_square,0.9804999999999999,muy alto
+test:Midjourney,pad_fraction_p0,0.983,muy alto
+test:Midjourney,bytes_per_pixel,0.8761019999999999,alto
+test:Midjourney,log_file_size,0.997654,muy alto
+test:Midjourney,jpeg_quality_est,1.0,muy alto
+test:Midjourney,is_jpeg_quality_missing,1.0,muy alto
+test:Midjourney,pil_format,1.0,muy alto
+test:Midjourney,mode,0.5065,bajo
+test:Midjourney,chroma_subsampling,1.0,muy alto
+test:SD_v1_4,width,0.9369999999999999,muy alto
+test:SD_v1_4,height,0.9550000000000001,muy alto
+test:SD_v1_4,log_pixels,0.9439999999999998,muy alto
+test:SD_v1_4,aspect_ratio,0.7175,moderado
+test:SD_v1_4,is_square,0.9734999999999999,muy alto
+test:SD_v1_4,pad_fraction_p0,0.9764999999999999,muy alto
+test:SD_v1_4,bytes_per_pixel,0.995808,muy alto
+test:SD_v1_4,log_file_size,0.9942255,muy alto
+test:SD_v1_4,jpeg_quality_est,1.0,muy alto
+test:SD_v1_4,is_jpeg_quality_missing,1.0,muy alto
+test:SD_v1_4,pil_format,1.0,muy alto
+test:SD_v1_4,mode,0.51,bajo
+test:SD_v1_4,chroma_subsampling,1.0,muy alto
+test:SD_v1_5,width,0.926,muy alto
+test:SD_v1_5,height,0.9455,muy alto
+test:SD_v1_5,log_pixels,0.928,muy alto
+test:SD_v1_5,aspect_ratio,0.6975,moderado
+test:SD_v1_5,is_square,0.98,muy alto
+test:SD_v1_5,pad_fraction_p0,0.9824999999999999,muy alto
+test:SD_v1_5,bytes_per_pixel,0.9951760000000001,muy alto
+test:SD_v1_5,log_file_size,0.9961169999999999,muy alto
+test:SD_v1_5,jpeg_quality_est,1.0,muy alto
+test:SD_v1_5,is_jpeg_quality_missing,1.0,muy alto
+test:SD_v1_5,pil_format,1.0,muy alto
+test:SD_v1_5,mode,0.5095000000000001,bajo
+test:SD_v1_5,chroma_subsampling,1.0,muy alto
+test:VQDM,width,0.977,muy alto
+test:VQDM,height,0.966,muy alto
+test:VQDM,log_pixels,0.977,muy alto
+test:VQDM,aspect_ratio,0.727,moderado
+test:VQDM,is_square,0.971,muy alto
+test:VQDM,pad_fraction_p0,0.975,muy alto
+test:VQDM,bytes_per_pixel,0.990617,muy alto
+test:VQDM,log_file_size,0.5868485,bajo
+test:VQDM,jpeg_quality_est,1.0,muy alto
+test:VQDM,is_jpeg_quality_missing,1.0,muy alto
+test:VQDM,pil_format,1.0,muy alto
+test:VQDM,mode,0.511,bajo
+test:VQDM,chroma_subsampling,1.0,muy alto
+test:Wukong,width,0.9225,muy alto
+test:Wukong,height,0.9465,muy alto
+test:Wukong,log_pixels,0.9309999999999999,muy alto
+test:Wukong,aspect_ratio,0.731,moderado
+test:Wukong,is_square,0.9764999999999999,muy alto
+test:Wukong,pad_fraction_p0,0.982,muy alto
+test:Wukong,bytes_per_pixel,0.996112,muy alto
+test:Wukong,log_file_size,0.99494,muy alto
+test:Wukong,jpeg_quality_est,1.0,muy alto
+test:Wukong,is_jpeg_quality_missing,1.0,muy alto
+test:Wukong,pil_format,1.0,muy alto
+test:Wukong,mode,0.509,bajo
+test:Wukong,chroma_subsampling,1.0,muy alto

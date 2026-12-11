@@ -1,0 +1,40 @@
+{
+  "architecture": "ResNet50",
+  "pipeline": "P1",
+  "method": "bayesian",
+  "objective": "val_f1_macro",
+  "objective_threshold": "best",
+  "secondary_metric": "val_roc_auc",
+  "budget": {
+    "max_trials": 20,
+    "epochs_per_trial": 12,
+    "epochs_head": 4,
+    "epochs_finetune": 8,
+    "hyperband_max_epochs": 15,
+    "hyperband_factor": 3
+  },
+  "mode": "standard",
+  "tuning_seed": 7,
+  "train_fraction": 0.5,
+  "n_train": 4250,
+  "n_internal_val": 1500,
+  "manifest_version": "mb869cfd0b2",
+  "preprocessing": {
+    "pipeline": "P1",
+    "fingerprint": "f5c7ee4306",
+    "image_size": [
+      224,
+      224
+    ],
+    "params": {
+      "geometry": "center_square_crop",
+      "resample": "bicubic",
+      "recompress": null
+    },
+    "output": "uint8 RGB [0,255] antes del preprocesamiento de la arquitectura"
+  },
+  "architecture_preprocessing": "keras.applications.resnet50.preprocess_input (caffe: RGB->BGR, resta media ImageNet; entrada [0,255])",
+  "transfer_weights": "imagenet",
+  "data_used": "solo train + internal_val (sin ADM/val ni generadores externos)",
+  "is_scientific": true
+}

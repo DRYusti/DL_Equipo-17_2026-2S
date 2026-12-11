@@ -1,0 +1,38 @@
+# Espacio de búsqueda — CNN propia (Integrante 2).
+# Justificación (a completar/ajustar por el integrante responsable en docs/HIPERPARAMETROS.md):
+#  - 3-5 bloques: con 224x224, 5 poolings llevan a 7x7 (como ResNet/EfficientNet).
+#  - kernels 3/5: las huellas de generación son de alta frecuencia y locales.
+#  - batch size acotado para que quepa en una T4 con 224x224.
+# Cada entrada: {type: int|float|choice, ...}. Edita los límites para acotar la búsqueda.
+
+architecture: CNN
+pretrained: false
+search_space:
+  n_blocks:        {type: int, min: 3, max: 5, step: 1}
+  base_filters:    {type: choice, values: [16, 32, 48]}
+  filter_growth:   {type: choice, values: [1.5, 2.0]}       # filtros del bloque i = base * growth**i
+  kernel_size:     {type: choice, values: [3, 5]}
+  activation:      {type: choice, values: [relu, gelu, swish]}
+  pooling:         {type: choice, values: [max, avg]}
+  dense_units:     {type: choice, values: [64, 128, 256]}
+  dropout:         {type: float, min: 0.1, max: 0.5, step: 0.1}
+  l2:              {type: float, min: 1.0e-6, max: 1.0e-3, sampling: log}
+  learning_rate:   {type: float, min: 1.0e-4, max: 3.0e-3, sampling: log}
+  optimizer:       {type: choice, values: [adam, adamw, sgd]}
+  batch_size:      {type: choice, values: [16, 32, 64]}
+
+# Configuración inicial (equivale a la CNN del notebook original) para comparar
+# "inicial vs optimizada" (adenda §3.6).
+initial_hyperparameters:
+  n_blocks: 4
+  base_filters: 32
+  filter_growth: 2.0
+  kernel_size: 3
+  activation: relu
+  pooling: max
+  dense_units: 128
+  dropout: 0.3
+  l2: 1.0e-6
+  learning_rate: 1.0e-3
+  optimizer: adam
+  batch_size: 32
